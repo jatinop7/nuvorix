@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From one X-ray to synthetic CT and MRI views | Nuvorix AI</title>
+  <meta name="description" content="How Nuvorix AI estimates structure and soft-tissue contrast from one X-ray, what the model cannot measure and how errors can pass between stages.">
+  <link rel="canonical" href="https://nuvorix.in/research/">
+  <link rel="icon" type="image/svg+xml" href="/mark.svg">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Nuvorix AI">
+  <meta property="og:title" content="From one X-ray to synthetic CT and MRI views">
+  <meta property="og:description" content="The two stages of Nuvorix AI’s imaging research and the limits of a single projection.">
+  <meta property="og:url" content="https://nuvorix.in/research/">
+  <meta property="og:image" content="https://nuvorix.in/nuvorix-imaging-triptych.png">
+  <meta property="og:image:alt" content="Illustration of a chest X-ray and two synthetic cross sections">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "From one X-ray to synthetic CT and MRI views",
+    "mainEntityOfPage": "https://nuvorix.in/research/",
+    "inLanguage": "en",
+    "datePublished": "2026-12-22",
+    "image": "https://nuvorix.in/nuvorix-imaging-triptych.png",
+    "author": {"@type":"Organization","@id":"https://nuvorix.in/#organization","name":"Nuvorix AI","url":"https://nuvorix.in/"},
+    "publisher": {"@id":"https://nuvorix.in/#organization"}
+  }
+  </script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("nuvorix-theme"); } catch (_) {}</script>
+  <style>
+    :root { color-scheme:dark; --bg:#0d1412; --ink:#eef6ec; --body:#becdc4; --accent:#c2f279; --rule:#2e4038; }
+    :root[data-theme="light"] { color-scheme:light; --bg:#f3f5ef; --ink:#172923; --body:#42574d; --accent:#355f27; --rule:#cedbd1; }
+    * { box-sizing:border-box; }
+    body { margin:auto; background:var(--bg); color:var(--body); font:normal 1.075rem/1.75 Inter,system-ui,sans-serif; }
+    nav, footer { width:min(1060px,90%); margin:auto; padding:22px 0; display:flex; align-items:center; justify-content:space-between; gap:16px; font-size:.92rem; }
+    nav { border-bottom:1px solid var(--rule); }
+    .brand { display:flex; align-items:center; gap:10px; font-size:1.35rem; font-weight:750; letter-spacing:-.05em; text-decoration:none; color:var(--ink); }
+    main { width:min(740px,89%); margin:clamp(40px,7vw,85px) auto; }
+    h1,h2 { color:var(--ink); line-height:1.11; letter-spacing:-.045em; text-wrap:balance; }
+    h1 { font-size:clamp(2.35rem,6vw,4.25rem); margin:.4em 0; }
+    h2 { margin:1.65em 0 .6em; font-size:clamp(1.55rem,3.6vw,2rem); }
+    a { color:var(--accent); text-underline-offset:.2em; }
+    .label { color:var(--accent); font-size:.8rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    .lead { color:var(--ink); font-size:1.2rem; }
+    figure { margin:2.25rem 0; }
+    figure img { display:block; width:100%; height:auto; border-radius:18px; }
+    figcaption { margin-top:.7em; font-size:.9rem; }
+    footer { border-top:1px solid var(--rule); flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main">
+    <a class="brand" href="/"><img src="/mark.svg" width="36" height="36" alt="">nuvorix ai</a>
+    <a href="/#team">Meet the team</a>
+  </nav>
+  <main>
+    <article>
+      <header>
+        <div class="label">Research note · Medical imaging</div>
+        <h1>From one X-ray to synthetic CT and MRI views</h1>
+        <p>By <a href="/#team">Nuvorix AI</a> · <time datetime="2026-12-22">22 December 2026</time></p>
+        <p class="lead">Can one chest X-ray tell us how far behind a rib a feature lies? A single view leaves that depth uncertain. At Nuvorix AI, we study how a model estimates the missing structure and how that estimate shapes a second, synthetic view.</p>
+      </header>
+      <figure>
+        <img src="/nuvorix-imaging-triptych.png" width="1536" height="1024" alt="Left to right, an illustrative frontal chest X-ray, a CT-like slice and an MRI-like view">
+        <figcaption>Concept illustration of the two stages. These synthetic examples do not establish accuracy for any patient.</figcaption>
+      </figure>
+      <h2>How does the Nuvorix AI model work?</h2>
+      <p><strong>Stage one estimates structure.</strong> The input is a single two-dimensional X-ray. The first model uses patterns learned from training images to generate a set of CT-like slices. Each slice represents an estimate of how structures might be arranged at that depth.</p>
+      <p><strong>Stage two estimates contrast.</strong> A second model uses the first model’s output to generate a view with MRI-like differences in brightness between soft tissues. It receives no new measurements from the patient.</p>
+      <p>Our <a href="/#research">research methods</a> include U-Net for learning from aligned images and CycleGAN for experiments where the two sets of images are unpaired. The distinction matters because an image can look like a scan from the training set while getting a particular person’s anatomy wrong.</p>
+      <h2 id="limits">Can a generated view replace a CT or MRI scan?</h2>
+      <p>No. A conventional X-ray combines structures along each ray into a single projection. A <a href="https://www.nibib.nih.gov/sites/default/files/2020-06/Computed_Tomography_Fact_Sheet.pdf">CT scanner</a> collects X-ray measurements from many directions. An <a href="https://www.radiologyinfo.org/en/info/mr">MRI scanner</a> uses magnetic fields and radio waves to measure signals from tissue. A model working from one X-ray lacks those additional measurements.</p>
+      <p>Consider the rib in the opening question. If the first model places a feature too far forward, the second can give it convincing contrast in the wrong place. Agreement between the two outputs cannot confirm the location because they share the same initial estimate.</p>
+      <h2>How could researchers check for that error?</h2>
+      <p>One way to separate the two sources of error is to compare the estimated depth with a corresponding CT scan. Then run the contrast stage twice, once with the estimated structure and once with the measured reference. A feature that shifts only in the first run would point to a problem upstream.</p>
+      <p>This is an example of an evaluation question. We report no patient-level accuracy or clinical outcomes here. The illustrations should not guide diagnosis or treatment.</p>
+      <h2>Why run the models locally?</h2>
+      <p>A clinic with intermittent connectivity may have trouble sending images to a remote server for every request. Our <a href="/#deployment">edge computing work</a> explores running the models on an NVIDIA Jetson AGX Orin while training them in the cloud. To judge whether a smaller model is useful, we need to know which image details change as we reduce memory use.</p>
+    </article>
+  </main>
+  <footer><a href="/">← Nuvorix AI home</a><a href="/#engineering">Engineering challenges →</a></footer>
+</body>
+</html>

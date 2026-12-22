@@ -4,8 +4,49 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d1412">
-  <meta name="description" content="Nuvorix AI is building an imaging pipeline that transforms a single X-ray into richer CT-like and MRI-like views.">
-  <title>Nuvorix AI — Reimagining medical imaging</title>
+  <title>Nuvorix AI | Medical imaging research from a single X-ray</title>
+  <meta name="description" content="Nuvorix AI studies how AI can estimate CT-like structure and MRI-like contrast from a single X-ray. Explore our methods, edge computing work and founders.">
+  <link rel="canonical" href="https://nuvorix.in/">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nuvorix AI">
+  <meta property="og:url" content="https://nuvorix.in/">
+  <meta property="og:title" content="Nuvorix AI | Medical imaging research from a single X-ray">
+  <meta property="og:description" content="Explore our research on synthetic imaging and AI for clinics with limited access to advanced scanners.">
+  <meta property="og:image" content="https://nuvorix.in/nuvorix-imaging-triptych.png">
+  <meta property="og:image:alt" content="Illustration of a chest X-ray alongside synthetic CT-like and MRI-like views">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://nuvorix.in/#organization",
+        "name": "Nuvorix AI",
+        "alternateName": "Nuvorix",
+        "url": "https://nuvorix.in/",
+        "logo": "https://nuvorix.in/mark.svg",
+        "description": "Nuvorix AI researches synthetic medical imaging from a single X-ray and models that can run on local hardware in clinics.",
+        "founder": [
+          {"@type":"Person","name":"Syeda Jaseen Sara","jobTitle":"CEO and co-founder","url":"https://nuvorix.in/#syeda-jaseen-sara"},
+          {"@type":"Person","name":"Jatin Tarange","jobTitle":"CTO and co-founder","url":"https://nuvorix.in/#jatin-tarange"},
+          {"@type":"Person","name":"Syeda Rida","jobTitle":"Co-founder and data scientist","url":"https://nuvorix.in/#syeda-rida"}
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://nuvorix.in/#website",
+        "url": "https://nuvorix.in/",
+        "name": "Nuvorix AI",
+        "alternateName": "Nuvorix",
+        "inLanguage": "en",
+        "publisher": {"@id":"https://nuvorix.in/#organization"}
+      }
+    ]
+  }
+  </script>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("nuvorix-theme") === "light" ? "light" : "dark"; } catch (_) { document.documentElement.dataset.theme = "dark"; }</script>
   <style>
     :root {
@@ -94,7 +135,9 @@
     .visual-top .live { display: inline-flex; align-items: center; gap: 7px; color: #d9e9c8; }
     .live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
     .visual-flow { margin: 28px 0 0; }
-    .imaging-triptych { display: block; width: 100%; aspect-ratio: 1.72; object-fit: cover; object-position: center; border: 1px solid rgba(217,239,224,.18); border-radius: 14px; background: #071110; }
+    .imaging-triptych { display: block; width: 100%; height: auto; aspect-ratio: 1.72; object-fit: cover; object-position: center; border: 1px solid rgba(217,239,224,.18); border-radius: 14px; background: #071110; }
+    .hero-note a, .pipeline-insight a { text-underline-offset: 4px; font-size: 14px; }
+    .team-card { scroll-margin-top: 100px; }
     .imaging-captions { display: grid; grid-template-columns: 1fr 22px 1fr 22px 1fr; align-items: center; gap: 7px; margin-top: 15px; text-align: center; }
     .imaging-captions > div { min-width: 0; }
     .imaging-captions strong { display: block; color: #eef5ec; font-size: 10px; font-weight: 760; }
@@ -421,15 +464,15 @@
       <div class="wrap hero-grid">
         <div>
           <span class="eyebrow">Applied AI · Medical imaging</span>
-          <h1>We’re here to <em>change medical imaging.</em></h1>
-          <p class="hero-copy">Nuvorix AI is building a two-stage imaging pipeline that transforms a single X-ray into CT-like structure and MRI-like soft-tissue views. Our mission is to bring advanced imaging capabilities within reach of more clinics.</p>
-          <div class="hero-note"><span class="status-dot" aria-hidden="true"></span> Next-generation AI · Wider imaging access</div>
+          <h1>What can AI learn from <em>one X-ray?</em></h1>
+          <p class="hero-copy">Nuvorix AI is a medical imaging research team studying how to estimate CT-like structure and MRI-like soft-tissue contrast from a single X-ray. We’re designing models for clinics with limited access to advanced scanners.</p>
+          <div class="hero-note"><span class="status-dot" aria-hidden="true"></span> <a href="/research/">How our imaging research works <span aria-hidden="true">→</span></a></div>
         </div>
 
         <div class="visual-card" aria-label="Conceptual illustration of the Nuvorix AI imaging pipeline">
           <div class="visual-top"><span>Nuvorix AI · Imaging</span><span class="live">AI pipeline</span></div>
           <figure class="visual-flow">
-            <img class="imaging-triptych" src="nuvorix-imaging-triptych.png" alt="Synthetic chest imaging triptych showing a frontal X-ray and axial CT and MRI-style views">
+            <img class="imaging-triptych" src="nuvorix-imaging-triptych.png" width="1536" height="1024" fetchpriority="high" alt="Synthetic chest imaging triptych showing a frontal X-ray and axial CT and MRI-style views">
             <figcaption class="imaging-captions">
               <div><strong>X-ray</strong><small>2D projection</small></div>
               <span class="flow-arrow" aria-hidden="true">›</span>
@@ -438,7 +481,7 @@
               <div><strong>MRI-like</strong><small>Soft-tissue contrast</small></div>
             </figcaption>
           </figure>
-          <div class="visual-bottom"><span><strong>One X-ray</strong> · richer imaging views</span><span>01 / 02</span></div>
+          <div class="visual-bottom"><span><strong>Concept illustration</strong> · Synthetic images for research</span></div>
         </div>
       </div>
     </section>
@@ -491,7 +534,7 @@
         </div>
         <div class="pipeline-insight">
           <strong>Why a two-stage pipeline?</strong>
-          <p>CT slices contain faint soft-tissue signals beneath bone-dominant contrast. Stage two focuses on amplifying those subtle cues into richer soft-tissue views.</p>
+          <p>Separating structure from contrast lets us ask where an error first appears. An inaccurate shape in the first stage can carry through to the second. <a href="/research/#limits">What can a single X-ray tell us?</a></p>
         </div>
       </div>
     </section>
@@ -610,11 +653,11 @@
       <div class="wrap">
         <div class="section-heading">
           <span class="eyebrow">Meet the founders</span>
-          <h2>A team building at the edge of AI and medical imaging.</h2>
-          <p>Nuvorix AI brings together machine learning, edge engineering, and a shared drive to make imaging innovation reach further.</p>
+          <h2>Who founded Nuvorix AI?</h2>
+          <p>Syeda Jaseen Sara, Jatin Tarange and Syeda Rida co-founded Nuvorix AI. The team works on machine learning, medical imaging and edge computing.</p>
         </div>
         <div class="team-grid">
-          <article class="team-card">
+          <article class="team-card" id="syeda-jaseen-sara">
             <div class="team-card-top">
               <span class="team-avatar" aria-hidden="true">SJS</span>
               <span class="team-role">Founding team</span>
@@ -625,7 +668,7 @@
             <div class="team-highlights"><span>1st place · Esper AI Hackathon</span><span>15+ consecutive hackathon wins</span></div>
           </article>
 
-          <article class="team-card">
+          <article class="team-card" id="jatin-tarange">
             <div class="team-card-top">
               <span class="team-avatar" aria-hidden="true">JT</span>
               <span class="team-role">Founding team</span>
@@ -636,7 +679,7 @@
             <div class="team-highlights"><span>1st place · Esper AI Hackathon</span><span>15+ consecutive hackathon wins</span></div>
           </article>
 
-          <article class="team-card">
+          <article class="team-card" id="syeda-rida">
             <div class="team-card-top">
               <span class="team-avatar" aria-hidden="true">SR</span>
               <span class="team-role">Founding team</span>
