@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>From one X-ray to synthetic CT and MRI views | Nuvorix AI</title>
-  <meta name="description" content="How Nuvorix AI estimates structure and soft-tissue contrast from one X-ray, what the model cannot measure and how errors can pass between stages.">
+  <title>From one X-ray to synthetic CT and MRI views | Nuvorix</title>
+  <meta name="description" content="How Nuvorix estimates structure and soft-tissue contrast from one X-ray, what the model cannot measure and how errors can pass between stages.">
   <link rel="canonical" href="https://nuvorix.in/research/">
   <link rel="icon" type="image/svg+xml" href="/mark.svg">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Nuvorix AI">
+  <meta property="og:site_name" content="Nuvorix">
   <meta property="og:title" content="From one X-ray to synthetic CT and MRI views">
   <meta property="og:description" content="The two stages of Nuvorix AI’s imaging research and the limits of a single projection.">
   <meta property="og:url" content="https://nuvorix.in/research/">
@@ -25,7 +25,7 @@
     "inLanguage": "en",
     "datePublished": "2026-12-22",
     "image": "https://nuvorix.in/nuvorix-imaging-triptych.png",
-    "author": {"@type":"Organization","@id":"https://nuvorix.in/#organization","name":"Nuvorix AI","url":"https://nuvorix.in/"},
+    "author": {"@type":"Organization","@id":"https://nuvorix.in/#organization","name":"Nuvorix AI","alternateName":"Nuvorix","url":"https://nuvorix.in/"},
     "publisher": {"@id":"https://nuvorix.in/#organization"}
   }
   </script>
@@ -68,7 +68,7 @@
         <img src="/nuvorix-imaging-triptych.png" width="1536" height="1024" alt="Left to right, an illustrative frontal chest X-ray, a CT-like slice and an MRI-like view">
         <figcaption>Concept illustration of the two stages. These synthetic examples do not establish accuracy for any patient.</figcaption>
       </figure>
-      <h2>How does the Nuvorix AI model work?</h2>
+      <h2>How does Nuvorix generate synthetic views?</h2>
       <p><strong>Stage one estimates structure.</strong> The input is a single two-dimensional X-ray. The first model uses patterns learned from training images to generate a set of CT-like slices. Each slice represents an estimate of how structures might be arranged at that depth.</p>
       <p><strong>Stage two estimates contrast.</strong> A second model uses the first model’s output to generate a view with MRI-like differences in brightness between soft tissues. It receives no new measurements from the patient.</p>
       <p>Our <a href="/#research">research methods</a> include U-Net for learning from aligned images and CycleGAN for experiments where the two sets of images are unpaired. The distinction matters because an image can look like a scan from the training set while getting a particular person’s anatomy wrong.</p>
